@@ -43,7 +43,7 @@ Tuân thủ `DATA-01` và `LOCAL-01..03`: không đưa PII/tài liệu khách h�
 - **Unknown / No-match:** Ghi chú quá ngắn/mơ hồ không đủ phân biệt, hoặc người dùng chưa từng có lịch sử/không có task phù hợp (cold-start).
 
 ### 2.3. Quy tắc chia tập chống rò rỉ (`DATA-03` & `TSH-AI-01-RQ-03`)
-- Chia `train (70%) / validation (15%) / test (15%)` **trước** khi augment, oversampling hoặc học vocabulary/normalizer.
+- Chia `train (65%) / validation (15%) / test (20%)` **trước** khi augment, oversampling hoặc học vocabulary/normalizer.
 - Áp dụng **group split** theo nguồn query/context và thực thể; kết hợp **chronological holdout** theo user/session (không shuffle dòng tương lai về quá khứ).
 - Không để cùng giao dịch, tài liệu hoặc câu diễn đạt lại (paraphrase) xuất hiện đồng thời ở cả train và test.
 - Khóa cấu hình và chỉ mở tập test cuối cùng **một lần** sau khi chốt.
@@ -75,7 +75,7 @@ Ngưỡng sàn thiết kế trong đặc tả `TSH-AI-01-RQ-03` và `DATA-04`:
 | 3. Soạn/thu thập ngữ cảnh và ghi chú giờ nháp (đa dạng ca khó, tránh trùng/paraphrase) | 500 contexts | ~2 phút / context | **~17 giờ** |
 | 4. Gán nhãn cặp `(context, candidate)` (gồm $\ge 30\%$ hard negatives) | 5.000 cặp | ~15–20 giây / cặp | **~21–28 giờ** |
 | 5. Gán nhãn đôi kiểm tra chéo (`DATA-02`: 20% = 1.000 cặp) & xử lý bất đồng | 1.000 cặp | ~20 giây / cặp | **~6 giờ** |
-| 6. Kiểm tra rò rỉ dữ liệu (`DATA-03`), chia split 70/15/15 & đóng gói manifest/checksum | 1 đợt | — | **~4 giờ** |
+| 6. Kiểm tra rò rỉ dữ liệu (`DATA-03`), chia split 65/15/20 & đóng gói manifest/checksum | 1 đợt | — | **~4 giờ** |
 | **Tổng cộng** | | | **~85–92 giờ người** *(~17–18,5 giờ/người nếu chia đều 5 thành viên)* |
 
 *Nhận xét:* Khối lượng này rất lớn nếu nhóm phải tự tạo mới từ con số 0 bằng tay trong phạm vi học kỳ, đặc biệt là hạng mục **2.000 candidate objects** mang tính thực tế đại diện.
